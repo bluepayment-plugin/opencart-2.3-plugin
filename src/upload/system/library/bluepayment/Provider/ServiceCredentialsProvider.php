@@ -20,23 +20,33 @@ final class ServiceCredentialsProvider
         $this->registry->get('load')->model('setting/setting');
     }
 
-    public function currencyServiceExists()
+    public function currencyServiceExists($currency = '')
     {
-        return isset($this->getAllServiceCredentials()[$this->current_currency]);
+        $currency = $currency !== '' ? $currency : $this->current_currency;
+
+        return isset($this->getAllServiceCredentials()[$currency]);
     }
 
     public function getCurrencyServiceCredentials($currency = '')
     {
         $service_credentials = $this->getAllServiceCredentials();
+        $currency = $currency !== '' ? $currency : $this->current_currency;
+        $credentials = isset($service_credentials[$currency]) ? $service_credentials[$currency] : null;
 
-        if (!empty($currency)) {
-            $this->current_currency = $currency;
+        if (!is_array($credentials)) {
+            throw new \InvalidArgumentException('Payment service is not configured for this currency.');
         }
 
-        return new ServiceCredentials(
-            (int) $service_credentials[$this->current_currency]['service_id'],
-            $service_credentials[$this->current_currency]['shared_key']
-        );
+        $serviceId = (int) (isset($credentials['service_id']) ? $credentials['service_id'] : 0);
+        $sharedKey = isset($credentials['shared_key']) ? $credentials['shared_key'] : '';
+
+        if ($serviceId <= 0 || !is_string($sharedKey) || trim($sharedKey) === '') {
+            throw new \InvalidArgumentException('Payment service credentials are incomplete.');
+        }
+
+        $this->current_currency = $currency;
+
+        return new ServiceCredentials($serviceId, trim($sharedKey));
     }
 
     public function getCurrentCurrency()
@@ -46,8 +56,9 @@ final class ServiceCredentialsProvider
 
     private function getAllServiceCredentials()
     {
-        return json_decode(
-            $this->registry->get('model_setting_setting')->getSettingValue('payment_bluepayment_currency')
-        );
+        $settings = $this->registry->get('model_setting_setting')->getSetting('bluepayment');
+        $credentials = isset($settings['bluepayment_currency']) ? $settings['bluepayment_currency'] : [];
+
+        return is_array($credentials) ? $credentials : [];
     }
 }

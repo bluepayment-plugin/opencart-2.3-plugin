@@ -4,7 +4,7 @@ namespace BluePayment\Dictionary;
 
 final class BluepaymentDictionary
 {
-    const EXTENSION_VERSION = '1.0.5';
+    const EXTENSION_VERSION = '1.0.10';
     const EXTENSION_NAME = 'bluepayment';
     const START_TRANSACTION_URI = 'index.php?route=extension/payment/bluepayment/processCheckout';
 

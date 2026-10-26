@@ -275,7 +275,7 @@
                                         <div class="col-sm-5">
                                             <select name="log_file_select" id="input-log-select" class="form-control js-log-select">
                                                 <?php foreach ($log_files as $name => $path): ?>
-                                                    <option value="<?php echo $path; ?>" selected="selected"><?php echo $name; ?></option>
+                                                    <option value="<?php echo htmlspecialchars($path, ENT_QUOTES, 'UTF-8'); ?>" selected="selected"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8'); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                         </div>
@@ -287,11 +287,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <div class="well well-sm js-log-content" style="overflow-wrap:break-word;">
-                                        <?php foreach ($logs as $log): ?>
-                                            <?php echo $log; ?> <br>
-                                        <?php endforeach; ?>
-                                    </div>
+                                    <pre class="well well-sm js-log-content" style="white-space:pre-wrap;overflow-wrap:break-word;"><?php foreach ($logs as $log): ?><?php echo htmlspecialchars($log, ENT_QUOTES, 'UTF-8'); ?><?php endforeach; ?></pre>
                                 </div>
                             </div>
                         </div>
@@ -309,19 +305,19 @@ $(document).ready(function(){
             logDownloadButtonEl = $('.js-log-download'),
             currentDownloadHref = logDownloadButtonEl.data('href'),
             selectedOption = $('.js-log-select option:selected').prop('value'),
-            refreshLogUri = '<?php echo $refresh_log_uri|convert_encoding('UTF-8', 'HTML-ENTITIES'); ?>' + '&selected_log_file=' + selectedOption;
+            refreshLogUri = <?php echo json_encode(html_entity_decode($refresh_log_uri, ENT_QUOTES, 'UTF-8'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?> + '&selected_log_file=' + encodeURIComponent(selectedOption);
 
         $.ajax({
             url: refreshLogUri,
             dataType: 'json',
             beforeSend: function() {
-                logContentEl.html('<?php echo $info_log_loading; ?>');
+                logContentEl.text(<?php echo json_encode($info_log_loading, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>);
             },
             success: function(response) {
-                let log = response.logs.join('<br>');
+                let log = response.logs.join('');
 
-                logContentEl.html(log);
-                logDownloadButtonEl.attr('href', currentDownloadHref + '&selected_log_file=' + selectedOption);
+                logContentEl.text(log);
+                logDownloadButtonEl.attr('href', currentDownloadHref + '&selected_log_file=' + encodeURIComponent(selectedOption));
             },
             error: function(xhr, ajaxOptions, thrownError) {
                 alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
