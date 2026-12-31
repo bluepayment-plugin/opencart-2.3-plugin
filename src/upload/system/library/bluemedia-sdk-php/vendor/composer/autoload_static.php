@@ -93,6 +93,7 @@ class ComposerStaticInit4b41f7a1e7d7d8b17346949bd6a22f1c
         'BlueMedia\\OnlinePayments\\Action\\PaywayList\\Transformer' => __DIR__ . '/../..' . '/src/Action/PaywayList/Transformer.php',
         'BlueMedia\\OnlinePayments\\Gateway' => __DIR__ . '/../..' . '/src/Gateway.php',
         'BlueMedia\\OnlinePayments\\Model\\AbstractModel' => __DIR__ . '/../..' . '/src/Model/AbstractModel.php',
+        'BlueMedia\\OnlinePayments\\Model\\Currency' => __DIR__ . '/../..' . '/src/Model/Currency.php',
         'BlueMedia\\OnlinePayments\\Model\\Gateway' => __DIR__ . '/../..' . '/src/Model/Gateway.php',
         'BlueMedia\\OnlinePayments\\Model\\ItnIn' => __DIR__ . '/../..' . '/src/Model/ItnIn.php',
         'BlueMedia\\OnlinePayments\\Model\\PaywayList' => __DIR__ . '/../..' . '/src/Model/PaywayList.php',

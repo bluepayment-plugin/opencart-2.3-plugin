@@ -12,6 +12,7 @@ return array(
     'BlueMedia\\OnlinePayments\\Action\\PaywayList\\Transformer' => $baseDir . '/src/Action/PaywayList/Transformer.php',
     'BlueMedia\\OnlinePayments\\Gateway' => $baseDir . '/src/Gateway.php',
     'BlueMedia\\OnlinePayments\\Model\\AbstractModel' => $baseDir . '/src/Model/AbstractModel.php',
+    'BlueMedia\\OnlinePayments\\Model\\Currency' => $baseDir . '/src/Model/Currency.php',
     'BlueMedia\\OnlinePayments\\Model\\Gateway' => $baseDir . '/src/Model/Gateway.php',
     'BlueMedia\\OnlinePayments\\Model\\ItnIn' => $baseDir . '/src/Model/ItnIn.php',
     'BlueMedia\\OnlinePayments\\Model\\PaywayList' => $baseDir . '/src/Model/PaywayList.php',

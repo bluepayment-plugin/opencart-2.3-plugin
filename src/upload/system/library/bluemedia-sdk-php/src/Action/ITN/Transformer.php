@@ -376,7 +376,10 @@ class Transformer
             }
         }
         if (isset($transaction->verificationStatusReasons->verificationStatusReason)) {
-            $reasons = (array) $transaction->verificationStatusReasons->verificationStatusReason;
+            $reasons = [];
+            foreach ($transaction->verificationStatusReasons->verificationStatusReason as $reason) {
+                $reasons[] = (string)$reason;
+            }
             $diff = array_diff($reasons, ItnIn::VERIFICATION_STATUSES);
 
             if (!empty($diff)) {
